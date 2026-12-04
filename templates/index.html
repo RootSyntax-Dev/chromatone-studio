@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ title }}</title>
+    <script>
+      (function () {
+        var initialTheme = "light";
+        try {
+          var saved = localStorage.getItem("theme") || localStorage.getItem("chromatone-theme");
+          if (saved === "dark" || saved === "light") {
+            initialTheme = saved;
+          } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+            initialTheme = "dark";
+          }
+        } catch (e) {}
+        document.documentElement.setAttribute("data-theme", initialTheme);
+        document.addEventListener("DOMContentLoaded", function () {
+          if (document.body) {
+            document.body.setAttribute(
+              "data-theme",
+              document.documentElement.getAttribute("data-theme") || initialTheme
+            );
+          }
+        });
+      })();
+    </script>
+    <link rel="stylesheet" href="/static/css/styles.css?v=6" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-content">
+        <a href="/" class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Chromatone Studio</span>
+        </a>
+        <div class="header-controls">
+          <nav class="header-nav" aria-label="Primary">
+            <a href="#photo-guidelines">Photo Guide</a>
+            <a href="#upload-studio">Upload</a>
+            <a href="#results-dashboard" id="nav-dossier-link" class="is-hidden">Color Dossier</a>
+          </nav>
+          <button
+            type="button"
+            id="theme-toggle"
+            class="theme-toggle-btn"
+            aria-label="Switch to Dark Mode"
+            aria-pressed="false"
+            title="Switch to Dark Mode"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2" />
+              <path
+                d="M12 3V5M12 19V21M3 12H5M19 12H21M5.64 5.64L7.05 7.05M16.95 16.95L18.36 18.36M18.36 5.64L16.95 7.05M7.05 16.95L5.64 18.36"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path
+                d="M20.35 15.35A8.5 8.5 0 0 1 8.65 3.65a8.5 8.5 0 1 0 11.7 11.7Z"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="eyebrow">Seasonal Color &amp; Silhouette Studio</span>
+            <h1>Find the colors &amp; silhouettes made for your natural tone.</h1>
+            <p class="hero-subtitle">
+              Upload a natural-light selfie—or capture one live with your camera—to uncover your skin undertone, 12-season palette, and curated luxury swatch recommendations.
+            </p>
+            <div class="hero-actions">
+              <a href="#upload-studio" class="btn-primary">Start Your Analysis</a>
+              <a href="#photo-guidelines" class="btn-ghost">View Photo Guidelines</a>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="palette-card">
+              <div class="palette-card-header">
+                <span>12-Season Spectrum</span>
+                <span class="pill">Live Draping</span>
+              </div>
+              <div class="spectrum-swatches">
+                <span style="background: #c86d51" title="Terracotta"></span>
+                <span style="background: #6b7f5e" title="Olive Moss"></span>
+                <span style="background: #1d4ed8" title="Royal Cobalt"></span>
+                <span style="background: #c08497" title="Dusty Rose"></span>
+                <span style="background: #c99e4c" title="Muted Mustard"></span>
+                <span style="background: #4e7a7b" title="Dusty Teal"></span>
+              </div>
+              <p class="palette-card-caption">
+                Curated luxury color swatches calibrated to skin undertone, contrast, and build.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="photo-guidelines" class="guidelines-section">
+        <div class="container">
+          <div class="section-heading">
+            <span class="section-tag">For Most Accurate Results</span>
+            <h2>Visual Photo Guidelines</h2>
+            <p>Follow these three quick framing tips before uploading your portrait.</p>
+          </div>
+
+          <div class="guidelines-grid">
+            <article class="guideline-card">
+              <div class="guideline-illustration guideline-light" aria-hidden="true">
+                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="40" cy="40" r="16" stroke="currentColor" stroke-width="2.5" />
+                  <path
+                    d="M40 12V18M40 62V68M12 40H18M62 40H68M20.2 20.2L24.5 24.5M55.5 55.5L59.8 59.8M59.8 20.2L55.5 24.5M24.5 55.5L20.2 59.8"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <span class="badge-do">Recommended</span>
+              </div>
+              <h3>Natural Lighting</h3>
+              <p>
+                Stand facing a bright window in soft, indirect daylight. Avoid warm indoor bulbs, flash, or harsh overhead shadows.
+              </p>
+            </article>
+
+            <article class="guideline-card">
+              <div class="guideline-illustration guideline-face" aria-hidden="true">
+                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect
+                    x="14"
+                    y="12"
+                    width="52"
+                    height="56"
+                    rx="10"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-dasharray="4 4"
+                  />
+                  <ellipse cx="40" cy="36" rx="13" ry="16" stroke="currentColor" stroke-width="2.5" />
+                  <path
+                    d="M23 64C25.5 55 32 51 40 51C48 51 54.5 55 57 64"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <span class="badge-do">Center Face</span>
+              </div>
+              <h3>Clear Face Visibility</h3>
+              <p>
+                Look straight into the lens with hair pulled back from your cheeks and neck. Minimal or bare skin gives the cleanest read.
+              </p>
+            </article>
+
+            <article class="guideline-card">
+              <div class="guideline-illustration guideline-filter" aria-hidden="true">
+                <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <circle cx="34" cy="40" r="18" stroke="currentColor" stroke-width="2.5" />
+                  <circle
+                    cx="46"
+                    cy="40"
+                    r="18"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-dasharray="3 3"
+                  />
+                  <path
+                    d="M20 62L60 18"
+                    stroke="#B4533C"
+                    stroke-width="2.8"
+                    stroke-linecap="round"
+                  />
+                </svg>
+                <span class="badge-avoid">No Filters</span>
+              </div>
+              <h3>No Heavy Filters</h3>
+              <p>
+                Skip beauty smoothing, studio presets, or color-tinted lenses so your true skin undertone and natural contrast stay intact.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="upload-studio" class="upload-section">
+        <div class="container">
+          <div class="panel upload-studio-panel">
+            <div class="studio-header">
+              <div>
+                <span class="section-tag">Step 1</span>
+                <h2>Upload or Capture Your Selfie</h2>
+                <p class="helper-text">
+                  Provide a clear, front-facing selfie in natural daylight—either upload an image or capture one live with your camera.
+                </p>
+              </div>
+              <label class="guide-toggle">
+                <input type="checkbox" id="toggle-center-guides" checked />
+                <span>Show face alignment guide</span>
+              </label>
+            </div>
+
+            <form id="analysis-form" class="analysis-form" novalidate>
+              <div class="upload-single-wrap">
+                <!-- Single Wide Centered Front-Facing Selfie Card -->
+                <div class="upload-slot" data-slot="selfie">
+                  <div class="slot-label-row">
+                    <div class="slot-heading-group">
+                      <span class="slot-title">Front-Facing Selfie</span>
+                      <span class="slot-badge required">Required</span>
+                    </div>
+
+                    <div class="capture-mode-tabs" role="tablist" aria-label="Selfie input method">
+                      <button
+                        type="button"
+                        id="mode-upload-tab"
+                        class="mode-tab is-active"
+                        role="tab"
+                        aria-selected="true"
+                      >
+                        Upload File
+                      </button>
+                      <button
+                        type="button"
+                        id="mode-camera-tab"
+                        class="mode-tab"
+                        role="tab"
+                        aria-selected="false"
+                      >
+                        Take Live Selfie (Camera)
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Drag & Drop / Browse File Dropzone -->
+                  <div id="selfie-dropzone" class="dropzone dropzone-wide" tabindex="0" role="button" aria-label="Upload front-facing selfie">
+                    <input
+                      id="selfie-input"
+                      name="file"
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      hidden
+                    />
+                    <div class="dropzone-icon" aria-hidden="true">
+                      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M24 32V16M24 16L18 22M24 16L30 22"
+                          stroke="currentColor"
+                          stroke-width="2.4"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                        <rect x="8" y="8" width="32" height="32" rx="10" stroke="currentColor" stroke-width="2" />
+                      </svg>
+                    </div>
+                    <p class="dropzone-primary">Drop your front-facing selfie here or <span>browse file</span></p>
+                    <p class="dropzone-meta">JPG, PNG or WebP &bull; Max 10 MB &bull; Natural daylight, no filters</p>
+                    <div class="dropzone-alt-action">
+                      <button type="button" id="open-camera-btn" class="btn-camera-switch">
+                        <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                          <path
+                            d="M6.5 5.5L7.6 4H12.4L13.5 5.5H16C16.83 5.5 17.5 6.17 17.5 7V15C17.5 15.83 16.83 16.5 16 16.5H4C3.17 16.5 2.5 15.83 2.5 15V7C2.5 6.17 3.17 5.5 4 5.5H6.5Z"
+                            stroke="currentColor"
+                            stroke-width="1.5"
+                            stroke-linejoin="round"
+                          />
+                          <circle cx="10" cy="10.8" r="2.8" stroke="currentColor" stroke-width="1.5" />
+                        </svg>
+                        <span>Take Live Selfie (Camera)</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Live Camera Capture Panel -->
+                  <div id="camera-panel" class="camera-panel is-hidden">
+                    <div class="camera-frame">
+                      <video
+                        id="camera-video"
+                        class="camera-video"
+                        autoplay
+                        playsinline
+                        muted
+                      ></video>
+                      <div class="framing-guide face-guide" aria-hidden="true">
+                        <div class="guide-crosshair-v"></div>
+                        <div class="guide-crosshair-h"></div>
+                        <div class="guide-oval"></div>
+                        <span class="guide-hint">Align your face inside the oval</span>
+                      </div>
+                      <span id="camera-status-badge" class="check-badge">Camera Live</span>
+                    </div>
+                    <div class="camera-toolbar">
+                      <button type="button" id="cancel-camera-btn" class="btn-ghost btn-camera-cancel">
+                        Cancel / Switch to Upload
+                      </button>
+                      <button type="button" id="capture-photo-btn" class="btn-primary btn-camera-capture">
+                        Capture Photo
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Instant Preview + Zoom / Center Check / Remove (shared by File & Camera) -->
+                  <div id="selfie-preview-card" class="preview-card is-hidden">
+                    <div class="preview-frame preview-frame-wide" id="selfie-preview-frame" data-guide="face">
+                      <img id="selfie-preview-img" class="preview-img" alt="Front-facing selfie preview" draggable="false" />
+                      <div class="framing-guide face-guide" aria-hidden="true">
+                        <div class="guide-crosshair-v"></div>
+                        <div class="guide-crosshair-h"></div>
+                        <div class="guide-oval"></div>
+                        <span class="guide-hint">Drag to center face inside oval</span>
+                      </div>
+                      <span id="selfie-check-badge" class="check-badge">Center Check Ready</span>
+                    </div>
+
+                    <div class="preview-toolbar">
+                      <div class="crop-controls">
+                        <label class="zoom-label">
+                          <span>Zoom</span>
+                          <input id="selfie-zoom" type="range" min="1" max="2" step="0.05" value="1" />
+                        </label>
+                        <button type="button" id="selfie-recenter-btn" class="btn-mini">Re-center</button>
+                      </div>
+                      <button type="button" id="remove-selfie-btn" class="btn-remove" aria-label="Remove selfie">
+                        Remove
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="analyze-action-bar analyze-action-centered">
+                <button type="submit" id="analyze-btn" class="btn-primary btn-analyze" disabled>
+                  <span class="btn-label">Analyze My Colors &amp; Style</span>
+                </button>
+                <p id="status-message" class="status-message" role="status" aria-live="polite">
+                  Upload or capture a front-facing selfie to begin.
+                </p>
+              </div>
+
+              <!-- Face & Clarity Validation Warning Banner -->
+              <div id="validation-alert" class="validation-alert is-hidden" role="alert" aria-live="assertive">
+                <div class="validation-alert-icon" aria-hidden="true">!</div>
+                <div class="validation-alert-body">
+                  <strong class="validation-alert-title">Photo Check Failed</strong>
+                  <p id="validation-alert-message" class="validation-alert-message"></p>
+                </div>
+                <button type="button" id="try-another-photo-btn" class="btn-try-another">
+                  Try Another Photo
+                </button>
+              </div>
+
+              <!-- Multi-step Loading Animation -->
+              <div id="loading-panel" class="loading-panel is-hidden" aria-live="polite" aria-busy="true">
+                <div class="loading-header">
+                  <div class="loading-orb" aria-hidden="true"></div>
+                  <div>
+                    <p class="loading-title" id="loading-active-label">Analyzing facial lighting &amp; skin undertone...</p>
+                    <p class="loading-subtitle">Running Vision AI color &amp; facial geometry analysis</p>
+                  </div>
+                </div>
+
+                <div class="progress-track" aria-hidden="true">
+                  <div id="loading-progress-bar" class="progress-fill"></div>
+                </div>
+
+                <ol class="loading-steps" id="loading-steps">
+                  <li class="loading-step" data-step="0">
+                    <span class="step-dot"></span>
+                    <span>Analyzing facial lighting &amp; skin undertone...</span>
+                  </li>
+                  <li class="loading-step" data-step="1">
+                    <span class="step-dot"></span>
+                    <span>Matching natural hair, eyes &amp; contrast...</span>
+                  </li>
+                  <li class="loading-step" data-step="2">
+                    <span class="step-dot"></span>
+                    <span>Building your custom seasonal palette...</span>
+                  </li>
+                </ol>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section id="results-dashboard" class="studio-results-section is-hidden" aria-hidden="true">
+        <div class="container">
+          <div class="report-actions-bar" role="region" aria-label="Report actions">
+            <div class="report-actions-info">
+              <span class="report-actions-title">Share or Save Your Style Card</span>
+              <p id="export-status" class="report-actions-hint" role="status" aria-live="polite">
+                High-resolution 2&times; PNG ready for Instagram or WhatsApp.
+              </p>
+            </div>
+            <div class="report-actions-buttons">
+              <button type="button" id="start-new-analysis-btn" class="btn-ghost">
+                Start New Analysis
+              </button>
+              <button type="button" id="download-report-btn" class="btn-primary btn-download-report">
+                <svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path
+                    d="M10 3V12.5M10 12.5L6.25 8.75M10 12.5L13.75 8.75M4 15.5H16"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span>Download My Infographic Card (PNG)</span>
+              </button>
+            </div>
+          </div>
+
+          <article id="report-card" class="report-card" aria-labelledby="report-card-title">
+            <!-- Top Editorial Dossier Header (Clean, unedited portrait once) -->
+            <header class="report-top-header">
+              <div class="report-portrait-col">
+                <div class="report-portrait-frame">
+                  <img
+                    id="report-portrait-img"
+                    class="report-portrait-img is-hidden"
+                    alt="User portrait in Personal Color Analysis dossier"
+                  />
+                  <div id="report-portrait-placeholder" class="report-portrait-placeholder" aria-hidden="true">
+                    <svg viewBox="0 0 120 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <circle cx="60" cy="48" r="24" fill="#D5CEC2" />
+                      <path d="M26 122C29 94 43 82 60 82C77 82 91 94 94 122" fill="#CCC4B7" />
+                    </svg>
+                    <span>Portrait Preview</span>
+                  </div>
+                </div>
+                <span id="report-status-pill" class="report-status-pill">
+                  Sample Dossier Preview &bull; Upload &amp; Analyze for Your Custom Results
+                </span>
+              </div>
+
+              <div class="report-header-main">
+                <div class="report-title-bar">
+                  <div>
+                    <span class="report-kicker">Editorial Color &amp; Style Dossier</span>
+                    <h2 id="report-card-title">Personal Color Analysis</h2>
+                  </div>
+                  <div class="report-season-cluster">
+                    <span id="report-season-badge" class="report-season-pill">Deep Winter</span>
+                    <div id="report-tags-row" class="report-tags-row"></div>
+                  </div>
+                </div>
+
+                <div class="report-top-cards">
+                  <section class="report-subcard report-subcard-features" aria-labelledby="report-features-heading">
+                    <div class="report-subcard-head">
+                      <h3 id="report-features-heading">Your Features</h3>
+                    </div>
+                    <ul id="report-features-list" class="report-features-list"></ul>
+                  </section>
+
+                  <section class="report-subcard report-subcard-means" aria-labelledby="report-means-heading">
+                    <div class="report-subcard-head">
+                      <h3 id="report-means-heading">What This Means?</h3>
+                    </div>
+                    <ul id="report-means-list" class="report-check-list"></ul>
+                  </section>
+                </div>
+
+                <section class="report-subcard report-palette-card" aria-labelledby="report-palette-heading">
+                  <div class="report-palette-head">
+                    <h3 id="report-palette-heading">Your Best Color Palette</h3>
+                    <span class="report-palette-hint">12 Signature Shades &bull; Click any swatch to copy HEX</span>
+                  </div>
+                  <div id="report-best-palette" class="report-best-palette"></div>
+                </section>
+              </div>
+            </header>
+
+            <!-- Wide Section 1: Best Colors to Wear -->
+            <section class="report-wide-section report-wide-suit" aria-labelledby="best-colors-heading">
+              <div class="report-navy-bar">
+                <span class="report-bar-icon is-check" aria-hidden="true">&#10003;</span>
+                <div>
+                  <h3 id="best-colors-heading">Best Colors to Wear</h3>
+                  <p class="report-bar-subtitle">
+                    Curated fabric swatches calibrated to harmonize with your natural undertone and contrast.
+                  </p>
+                </div>
+              </div>
+
+              <div class="report-swatch-subsections">
+                <div class="report-swatch-subsection">
+                  <div class="subsection-heading">
+                    <h4>Dark &amp; Rich Shades</h4>
+                    <span>Deep anchor tones for outerwear, suiting &amp; evening</span>
+                  </div>
+                  <div id="report-dark-swatches" class="luxury-swatch-grid"></div>
+                </div>
+
+                <div class="report-swatch-subsection">
+                  <div class="subsection-heading">
+                    <h4>Light &amp; Soft Shades</h4>
+                    <span>Illuminating shirting &amp; base layers near your face</span>
+                  </div>
+                  <div id="report-light-swatches" class="luxury-swatch-grid"></div>
+                </div>
+
+                <div class="report-swatch-subsection">
+                  <div class="subsection-heading">
+                    <h4>Versatile Neutrals</h4>
+                    <span>Dependable everyday tones for knitwear &amp; separates</span>
+                  </div>
+                  <div id="report-versatile-swatches" class="luxury-swatch-grid"></div>
+                </div>
+              </div>
+            </section>
+
+            <!-- Wide Section 2: Colors to Avoid -->
+            <section class="report-wide-section report-wide-avoid" aria-labelledby="avoid-colors-heading">
+              <div class="report-navy-bar is-avoid-header">
+                <span class="report-bar-icon is-avoid" aria-hidden="true">&#10005;</span>
+                <div>
+                  <h3 id="avoid-colors-heading">Colors to Avoid</h3>
+                  <p id="report-avoid-subtitle" class="report-bar-subtitle">
+                    Shades that clash with your undertone and reduce facial clarity.
+                  </p>
+                </div>
+              </div>
+
+              <div class="report-swatch-subsections">
+                <div id="report-avoid-swatches" class="luxury-swatch-grid"></div>
+              </div>
+            </section>
+
+            <!-- Bottom Grid -->
+            <div class="report-bottom-grid">
+              <section class="report-subcard report-bottom-card" aria-labelledby="report-quick-heading">
+                <div class="report-navy-subhead">
+                  <h3 id="report-quick-heading">Quick Tips</h3>
+                </div>
+                <ul id="report-quick-tips" class="report-check-list"></ul>
+              </section>
+
+              <section class="report-subcard report-bottom-card" aria-labelledby="report-fabrics-heading">
+                <div class="report-navy-subhead">
+                  <h3 id="report-fabrics-heading">Best Fabrics &amp; Accessories</h3>
+                </div>
+                <div class="report-fabrics-group">
+                  <span class="report-mini-label">Recommended Fabrics</span>
+                  <div id="report-fabrics-list" class="report-fabrics-list"></div>
+                </div>
+                <div class="report-accessories-group">
+                  <span class="report-mini-label">Signature Accessories</span>
+                  <ul id="report-accessories-list" class="report-dot-list"></ul>
+                </div>
+              </section>
+
+              <section class="report-subcard report-bottom-card" aria-labelledby="report-build-heading">
+                <div class="report-navy-subhead">
+                  <h3 id="report-build-heading">Fashion Tips for Your Build</h3>
+                </div>
+                <p id="report-build-estimate" class="report-build-pill"></p>
+                <ul id="report-build-tips" class="report-numbered-list"></ul>
+              </section>
+            </div>
+
+            <!-- Full-Width Dark Navy Final Verdict Banner -->
+            <footer class="report-verdict-banner">
+              <span class="verdict-eyebrow">Final Verdict</span>
+              <p id="report-final-verdict" class="verdict-copy"></p>
+            </footer>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"
+      crossorigin="anonymous"
+    ></script>
+    <script type="module" src="/static/js/app.js?v=6"></script>
+  </body>
+</html>
