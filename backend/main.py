@@ -6,6 +6,7 @@ import os
 os.environ.setdefault("OTEL_SDK_DISABLED", "true")
 
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 from backend.config import (
@@ -24,6 +25,12 @@ def create_app() -> FastAPI:
     application.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
     application.include_router(pages.router)
     application.include_router(analysis.router)
+
+    @application.get("/favicon.ico", include_in_schema=False)
+    async def favicon() -> FileResponse:
+        """Serve the Chromatone Studio SVG favicon so /favicon.ico never returns 404."""
+        return FileResponse(str(STATIC_DIR / "favicon.svg"), media_type="image/svg+xml")
+
     return application
 
 
