@@ -2,7 +2,7 @@
 
 An AI-powered **12-Season Personal Color & Style Analysis** web application built with **FastAPI**, **Gemini Vision AI**, **HTML5**, **CSS3**, and **Vanilla JavaScript**. Upload a natural-light selfie—or capture one live using your webcam—to receive a tailored editorial color dossier with luxury fabric swatch cards and one-click high-DPI PNG export.
 
-> **Live Demo:** _Add your deployed Render URL here (e.g., `https://chromatone-studio.onrender.com/`)_
+> **Live Demo:** https://chromatone-studio.onrender.com/
 
 ---
 
