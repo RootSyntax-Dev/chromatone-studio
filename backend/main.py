@@ -2,6 +2,9 @@
 
 import os
 
+# Disable OpenTelemetry SDK hooks before importing FastAPI to prevent ASGI telemetry crashes.
+os.environ.setdefault("OTEL_SDK_DISABLED", "true")
+
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
