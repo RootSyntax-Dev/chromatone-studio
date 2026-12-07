@@ -137,3 +137,7 @@ This repository includes a [`render.yaml`](render.yaml) Blueprint, or you can co
 | `GET` | `/` | Serves the main web interface |
 | `GET` | `/api/health` | Health check (`{"status": "ok"}`) |
 | `POST` | `/api/analyze` | Accepts `file` (JPEG/PNG/WebP selfie), validates face/clarity, and returns the 12-season JSON dossier |
+
+---
+
+<p align="center">Developed with ❤️ by <strong>RootSyntax-Dev</strong></p>
